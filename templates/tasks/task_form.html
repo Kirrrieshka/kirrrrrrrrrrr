@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{% if task %}Редактирование{% else %}Создание{% endif %} задачи{% endblock %}
+
+{% block content %}
+<h2>{% if task %}Редактировать задачу{% else %}Создать задачу{% endif %}</h2>
+<form method="post" class="task-form">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="error">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn-primary">Сохранить</button>
+    <a href="{% url 'tasks:list' %}">Отмена</a>
+</form>
+{% endblock %}
